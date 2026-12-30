@@ -1,29 +1,3 @@
-# ============================================================
-# udpserver.py —— 实验3 的 UDP 文件接收服务器
-# 姓名：季秀玲    学号：251006128    班级：网工25
-# GitHub 仓库：https://github.com/你的GitHub用户名/udp-file-transfer-lab
-#
-# 功能一（T2/T3/T4/T5-L3/L4）：
-#   监听 127.0.0.1:9001，接收 client 通过 channel(9000) 转发来的文件；
-#   先收 META（文件名、总块数、文件大小），再按 seq 顺序收 DATA；
-#   每收一块回 DATA_ACK；重复块只重发 ACK，不重复写文件。
-#
-# 功能二（T5-L5 选做）：
-#   同时作为 client 之间的中继服务器：
-#   维护“名字 -> UDP 地址”的注册表，转发 META、DATA 和 ACK，
-#   用 PEER_ERROR 通知发送方“目标尚未注册”。
-#
-# 用法：
-#   python udpserver.py
-#   默认监听 127.0.0.1:9001，接收文件保存为 received_<原文件名>。
-#
-# 设计说明（对应报告 T1）：
-#   每个 UDP 包 = 11 字节固定头 + payload
-#   头部 = magic(4B) + type(1B) + seq(4B) + length(2B)
-#   META：总块数(4B) + 文件大小(8B) + 文件名
-#   DATA：文件数据，最多 1024B
-#   ACK ：payload 为空，seq 为被确认的块号
-# ============================================================
 
 import hashlib
 import json
