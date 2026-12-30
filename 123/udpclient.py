@@ -1,31 +1,3 @@
-# ============================================================
-# udpclient.py —— 实验3 的 UDP 停等文件传输客户端
-# 姓名：季秀玲    学号：251006128    班级：网工25
-# GitHub 仓库：https://github.com/你的GitHub用户名/udp-file-transfer-lab
-#
-# 用法：
-#   python udpclient.py test_text.txt
-#   python udpclient.py test_text.txt 127.0.0.1 9000
-#   python udpclient.py 某个目录
-#
-# 默认目标 127.0.0.1:9000，即经过 channel.py 转发到 server 的 9001。
-# 如果直接连 server，把端口改成 9001。
-#
-# 功能说明：
-#   - T3/L2：每个块带 4 字节序号；server 每块回 ACK；client 超时 2 秒重传；
-#   - T5/L3：用二进制方式读写，所以可以传图片、mp3 等二进制文件；
-#   - T5/L4：如果传入一个目录，自动打包成 zip 后再传；元信息里协商文件名、
-#     总块数和文件大小，server 按 received_<文件名> 保存；
-#   - T5/L5：client 之间的中继传输在 peerclient.py 中实现。
-#
-# 设计说明（对应报告 T1）：
-#   包格式 = 11 字节头 + payload
-#   头部：magic(4B) + type(1B) + seq(4B) + length(2B)
-#   META：总块数(4B) + 文件大小(8B) + 文件名
-#   DATA：文件数据，最多 1024B
-#   ACK：payload 为空，seq 为被确认的块号
-#   停等：发一块 -> 等 ACK -> 超时 2 秒重传 -> 再发下一块
-# ============================================================
 
 import hashlib
 import os
