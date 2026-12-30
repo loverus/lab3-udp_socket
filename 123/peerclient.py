@@ -1,31 +1,4 @@
-# ============================================================
-# peerclient.py —— L5（选做）client 之间借 server 互传文件
-# 姓名：季秀玲    学号：251006128    班级：网工25
-# GitHub 仓库：https://github.com/你的GitHub用户名/udp-file-transfer-lab
-#
-# 用法：
-#   接收方 B（先启动，保持运行）：
-#     python -u peerclient.py --name B --save-dir received_peer
-#
-#   发送方 A（后启动）：
-#     python -u peerclient.py --name A --send test_text.txt --to B
-#
-# 拓扑：
-#   A  --->  server(9001)  --->  B
-#   A  <---  server(9001)  <---  B
-#
-# 消息类型：
-#   REGISTER / REGISTER_ACK        注册与确认
-#   PEER_META / PEER_META_ACK      文件名、总块数、文件大小协商
-#   PEER_DATA / PEER_DATA_ACK      按块转发与确认
-#   PEER_ERROR                     目标未注册时 server 通知发送方
-#
-# 说明：
-#   - L5 的 DATA 每块 512 字节；
-#   - 数据用 base64 放进 JSON，512B 编码后约 684 字符，加头后仍比较小；
-#   - server 只根据 payload 里的 to 字段转发，不关心文件内容；
-#   - 本文件不经过 channel.py，直接和 server 的 9001 端口通信。
-# ============================================================
+
 
 import argparse
 import base64
